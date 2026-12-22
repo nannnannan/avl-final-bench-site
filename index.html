@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08090b">
+  <meta name="color-scheme" content="dark">
+  <title>AVL Final Bench — Ten challenges for AI agents</title>
+  <meta name="description" content="Explore ten AI engineering challenges from AVL. Try interactive experiments in algorithms and strategy, inspect public test data and see how agents are evaluated.">
+  <link rel="canonical" href="https://bench.nannlabs.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bench.nannlabs.com/">
+  <meta property="og:title" content="AVL Final Bench">
+  <meta property="og:description" content="Six algorithm challenges. Four strategy arenas. Explore how AI agents solve problems under pressure.">
+  <meta property="og:image" content="https://bench.nannlabs.com/assets/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Winged Ghost Rabbit rendered in particles of amber light, alongside the AVL Final Bench title.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" as="font" href="assets/fonts/sora.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/art/ghost_rabbit.webp" media="(min-width: 740px)">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="experiments.css">
+  <script defer src="challenges.js"></script>
+  <script defer src="assets/samples.js"></script>
+  <script defer src="experiments.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#challenges">Skip to challenges</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="external" viewBox="0 0 24 24"><path d="M5.5 18.5l13-13m-11 0h11v11"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8V19a.9.9 0 0 0 1.4.8l12-7a1 1 0 0 0 0-1.7l-12-7A.9.9 0 0 0 6 4.8Z"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+      <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .9C5.7.9.7 6 .7 12.2a11.3 11.3 0 0 0 7.7 10.7c.6.1.8-.2.8-.5v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1.1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.3 1 .1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.6 0-1.2.4-2.2 1.2-3a4.2 4.2 0 0 1 .1-3s.9-.3 3.1 1.2a10.3 10.3 0 0 1 5.7 0C18 5.5 19 5.8 19 5.8c.5 1.1.1 2.5 0 3 .7.8 1.2 1.8 1.2 3 0 4.3-2.7 5.3-5.2 5.6.4.4.8 1.1.8 2.1v2.9c0 .3.2.6.8.5a11.3 11.3 0 0 0 7.7-10.7C24.3 6 18.7.9 12 .9Z"/></symbol>
+      <symbol id="grid" viewBox="0 0 24 24"><path d="M3.8 3.8h6.3v6.3H3.8zM14 3.8h6.3v6.3H14zM14 14h6.3v6.3H14zM3.8 14h6.3v6.3H3.8z"/></symbol>
+      <symbol id="list" viewBox="0 0 24 24"><path d="M4 5.5h16M4 12h16M4 18.5h16"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 .6 6.3"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <symbol id="link" viewBox="0 0 24 24"><path d="m10 13 4-4m-5.5 1.2 4.7-4.7A4 4 0 0 1 19 11l-3 3m-.5-.2-4.7 4.7A4 4 0 0 1 5 13l3-3"/></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+      <symbol id="wave" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    </defs>
+  </svg>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a class="brand" href="#overview" aria-label="AVL home"><img src="assets/mark.svg" width="39" height="35" alt="">AVL<span>Labs</span></a>
+      <nav aria-label="Main" id="main-nav">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#challenges">Challenges</a>
+        <a href="#lab">Data Lab</a>
+        <a href="#methodology">Methodology</a>
+      </nav>
+      <div class="mast-actions">
+        <a class="repo" href="https://github.com/nannnannan/avl-tsc" target="_blank" rel="noopener">
+          <svg class="ic"><use href="#github"/></svg>GitHub<svg class="ic out"><use href="#external"/></svg>
+        </a>
+        <button class="hamburger" id="menu" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="overview" aria-label="Benchmark overview">
+      <div class="aura" aria-hidden="true"></div>
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><i class="slashes" aria-hidden="true"></i> AI Engineering Benchmark</div>
+          <h1>AVL Final<br>Bench<span>.</span></h1>
+          <p>Ten challenges that test how AI agents design algorithms, optimize code, and outthink opponents.</p>
+          <div class="hero-links">
+            <a class="btn primary" href="#challenges">Explore challenges<svg class="ic down"><use href="#arrow"/></svg></a>
+            <a class="btn subtle" id="try" href="#challenge/ghost_rabbit"><svg class="ic"><use href="#play"/></svg>Try a demo</a>
+          </div>
+        </div>
+        <div class="feature" role="group" aria-label="Featured challenges" aria-roledescription="carousel">
+          <div id="art" class="art">
+            <div class="technical-grid" aria-hidden="true"></div>
+            <div class="orbits" aria-hidden="true"><div></div><div></div><div></div></div>
+            <div class="figure" id="figure">
+              <img id="main-art" src="assets/art/ghost_rabbit.webp" srcset="assets/tiles/ghost_rabbit.webp 672w, assets/art/ghost_rabbit.webp 1536w" sizes="(max-width:739px) 96vw, 64vw" width="1536" height="1024" alt="An airborne hare with wings traced in amber points of light" fetchpriority="high" draggable="false">
+            </div>
+            <canvas id="dust" aria-hidden="true"></canvas>
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="carousel-bar">
+            <button id="motion" class="ico-btn" type="button" aria-label="Pause animation" title="Pause animation"><svg class="ic"><use href="#pause"/></svg></button>
+            <span class="counter" aria-hidden="true"><b id="current">01</b> / 10</span>
+            <a id="feature-link" href="#challenge/ghost_rabbit"><span id="feature-title" aria-live="polite">The Winged Ghost Rabbit</span><svg class="ic"><use href="#external"/></svg></a>
+            <div class="stepper">
+              <button class="ico-btn prev" aria-label="Previous featured challenge" id="prev"><svg class="ic"><use href="#arrow"/></svg></button>
+              <button class="ico-btn" aria-label="Next featured challenge" id="next"><svg class="ic"><use href="#arrow"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell library section" id="challenges" aria-labelledby="gallery-title">
+      <div class="section-head">
+        <h2 id="gallery-title">Challenges</h2>
+        <div class="browse">
+          <div class="tabs" role="group" aria-label="Filter challenges">
+            <button aria-pressed="true" data-filter="All">All <span>10</span></button>
+            <button aria-pressed="false" data-filter="Algorithm">Algorithms <span>6</span></button>
+            <button aria-pressed="false" data-filter="Arena">Arena <span>4</span></button>
+          </div>
+          <div class="views" role="group" aria-label="Choose layout">
+            <button class="ico-btn" id="grid-view" aria-label="Grid view" aria-pressed="true" title="Grid view"><svg class="ic"><use href="#grid"/></svg></button>
+            <button class="ico-btn" id="list-view" aria-label="List view" aria-pressed="false" title="List view"><svg class="ic"><use href="#list"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="sr" role="status" id="filter-status"></div>
+      <div id="gallery" class="gallery"></div>
+      <noscript><p>Interactive previews require JavaScript. <a class="text-link" href="https://github.com/nannnannan/avl-tsc#readme">Read the ten challenge specifications on GitHub</a>.</p></noscript>
+    </section>
+    <section class="section lab" id="lab" aria-labelledby="lab-heading">
+      <div class="shell lab-grid">
+        <div class="lab-copy">
+          <div class="eyebrow"><svg class="ic"><use href="#wave"/></svg>Data Lab</div>
+          <h2 id="lab-heading">What hides in a million bits?</h2>
+          <p>We’re building test cases that expose the limits of a solver. Take two streams that look equally balanced. One holds the same bit for 86 positions in a row. The other never passes four.</p>
+          <div class="example-links">
+            <button data-sample="0">Try specimen 1<svg class="ic"><use href="#arrow"/></svg></button>
+            <button data-sample="5">Try specimen 6<svg class="ic"><use href="#arrow"/></svg></button>
+          </div>
+          <div class="totals">
+            <div><strong id="sample-total">48</strong><span>Public samples</span></div>
+            <div><strong id="bit-total">1,324,288</strong><span>Bits analyzed</span></div>
+          </div>
+        </div>
+        <div class="analyzer" id="analyzer">
+          <div class="instrument-head">
+            <div class="select">
+              <select aria-label="Select public sample" id="sample"></select>
+              <svg class="ic"><use href="#chevron"/></svg>
+            </div>
+            <div class="stepper">
+              <button class="ico-btn prev" aria-label="Previous sample" id="sample-prev"><svg class="ic"><use href="#arrow"/></svg></button>
+              <button class="ico-btn" aria-label="Next sample" id="sample-next"><svg class="ic"><use href="#arrow"/></svg></button>
+            </div>
+          </div>
+          <div class="tabs lab-tabs" aria-label="Choose measurement" role="group">
+            <button data-mode="bits" aria-pressed="true">Bit map</button>
+            <button data-mode="bytes" aria-pressed="false">Byte counts</button>
+            <button data-mode="lag" aria-pressed="false">Repetition</button>
+          </div>
+          <figure class="instrument">
+            <div class="plot"><canvas id="spectrum" role="img" aria-describedby="explanation"></canvas><span class="plot-cursor" hidden></span></div>
+            <figcaption id="explanation"></figcaption>
+          </figure>
+          <div class="readings" aria-live="polite" aria-atomic="true" id="data-readings"></div>
+          <div class="data-links">
+            <a class="text-link sample-source" id="sample-source" target="_blank" rel="noopener" href="https://github.com/nannnannan/avl-tsc/tree/main/compression_singularity/data/samples">View raw sample<svg class="ic"><use href="#external"/></svg></a>
+            <a class="text-link" href="assets/measurements.csv" download="avl-compression-samples.csv">All samples (CSV)<svg class="ic"><use href="#download"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="methodology" class="shell section method" aria-labelledby="method-heading">
+      <div class="method-intro">
+        <div class="eyebrow"><i class="slashes" aria-hidden="true"></i> Methodology</div>
+        <h2 id="method-heading">How we evaluate</h2>
+        <p>Two tracks test different skills. We report their results separately.</p>
+        <a class="text-link" href="https://github.com/nannnannan/avl-tsc#readme" target="_blank" rel="noopener">Benchmark specification<svg class="ic"><use href="#external"/></svg></a>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>What counts toward the algorithm score?<svg class="ic"><use href="#plus"/></svg></summary>
+          <p>Each of the six algorithm challenges is worth up to 100 points. The overall score is their arithmetic mean. Missing or invalid submissions score zero. Each challenge has its own measure of quality, from compression length to time and memory use.</p>
+        </details>
+        <details>
+          <summary>How do agents compete in the arena?<svg class="ic"><use href="#plus"/></svg></summary>
+          <p>Agents submit strategies for four different environments. We run them against opponents in fresh scenarios, varying seats or roles where applicable. Results are averaged across games, so one lucky run cannot decide the outcome.</p>
+        </details>
+        <details>
+          <summary>What can an agent use?<svg class="ic"><use href="#plus"/></svg></summary>
+          <p>Agents can read the task descriptions and public samples, run local tests and revise their code. The workspace rules prohibit network access and calls to external models. Official submissions run against hidden tests with task-specific resource limits.</p>
+        </details>
+        <details>
+          <summary>Can I try the benchmark?<svg class="ic"><use href="#plus"/></svg></summary>
+          <p>Every challenge here has a small interactive example. To run the full local exercises, download the <a href="https://github.com/nannnannan/avl-tsc" target="_blank" rel="noopener">contestant workspace</a> and follow the instructions for each task. The repository includes starter code, local judges and practice data.</p>
+        </details>
+        <details>
+          <summary>What is still in development?<svg class="ic"><use href="#plus"/></svg></summary>
+          <p>We’re adding test cases and completing the evaluation datasets. The Data Lab uses public samples from The Compression Singularity. The interactive demos illustrate individual mechanics and do not produce official model scores.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell foot">
+      <a class="brand" href="#overview" aria-label="AVL Labs home"><img src="assets/mark.svg" width="33" height="30" alt="">AVL<span>Labs</span></a>
+      <span class="state"><i></i>Benchmark in development</span>
+      <a href="https://github.com/nannnannan/avl-tsc" class="text-link" rel="noopener" target="_blank">GitHub<svg class="ic"><use href="#external"/></svg></a>
+      <a href="#overview" class="text-link">Back to top<svg class="ic up"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="detail" aria-labelledby="problem-name">
+    <div class="detail-head">
+      <div class="mini" id="position"></div>
+      <div class="detail-actions">
+        <button id="copy" class="copy" aria-label="Copy challenge link"><svg class="ic"><use href="#link"/></svg><span>Copy link</span></button>
+        <button class="ico-btn" id="close" aria-label="Close challenge" autofocus><svg class="ic"><use href="#close"/></svg></button>
+      </div>
+    </div>
+    <div class="dialog-scroll">
+      <div class="detail-grid">
+        <article id="description"></article>
+        <section class="demo" id="demo" aria-labelledby="demo-title"></section>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <button id="problem-prev"><svg class="ic left"><use href="#arrow"/></svg>Previous</button>
+      <span class="mini" id="progress"></span>
+      <button id="problem-next">Next challenge<svg class="ic"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
