@@ -8,6 +8,8 @@ This is the English exhibition for AVL Final Bench. The gallery covers six algor
 
 Open `index.html` or serve this directory through a local static server. The browser uses local JavaScript, fonts and WebP images. No package installation or build step is needed. The share button copies a link to the public site.
 
+For a portable edition, run `node scripts/offline.mjs` from the repository root. This creates a single `.work/AVL Final Bench.html` with all ten demos, images, fonts and public measurements embedded. GitHub links still require a connection.
+
 ## Check the examples
 
 With a recent Node.js version, run `node scripts/check.mjs`. It checks task coverage, sample measurements, program bounds, cache traces, rewrite rules and routing.

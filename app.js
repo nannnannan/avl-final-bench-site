@@ -165,6 +165,10 @@ function field(art) {
   }
 }
 
+// The offline build supplies the same artwork as inline data URLs.
+const artwork = (key, size = 'tiles') =>
+  typeof BUNDLED_ART === 'undefined' ? `assets/${size}/${key}.webp` : BUNDLED_ART[key][size]
+
 function hero() {
   const art = one('#art')
   const featured = one('.feature')
@@ -181,8 +185,8 @@ function hero() {
     shot.draggable = false
     shot.id = 'main-art'
     shot.sizes = '(max-width:739px) 96vw, 64vw'
-    shot.srcset = `assets/tiles/${item.key}.webp 672w, assets/art/${item.key}.webp 1536w`
-    shot.src = `assets/tiles/${item.key}.webp`
+    shot.srcset = `${artwork(item.key)} 672w, ${artwork(item.key, 'art')} 1536w`
+    shot.src = artwork(item.key)
     const figure = one('#figure')
     figure.replaceChildren(shot)
     if (!document.body.classList.contains('still')) {
@@ -226,12 +230,12 @@ function library() {
   const gallery = one('#gallery')
   gallery.innerHTML = SUITE.map(
     (c, i) => `
-    <a href="#challenge/${c.key}" class="card ${c.track.toLowerCase()}" style="--tone:${c.color}" aria-label="Explore ${c.title}">
+    <a href="#challenge/${c.key}" class="card ${c.track.toLowerCase()}" style="--tone:${c.color}" aria-haspopup="dialog">
       <div class="card-head">
         <span class="card-no"><b>${pad(i + 1)}</b>${c.track}</span>
         <div class="card-arrow">${icon('external')}</div>
       </div>
-      <div class="card-art"><img loading="lazy" src="assets/tiles/${c.key}.webp" width="672" height="448" alt=""></div>
+      <div class="card-art"><img loading="lazy" src="${artwork(c.key)}" width="672" height="448" alt=""></div>
       <div class="card-info">
         <h3>${c.title}</h3>
         <p>${c.summary}</p>
@@ -271,6 +275,13 @@ function reader() {
     release = null,
     copyTimer
   const prefix = '#challenge/'
+  // Some browsers restrict the History API on local files. Standard fragments
+  // still work there and keep Back and Forward navigation available.
+  const isFile = location.protocol === 'file:'
+  function replaceFragment(fragment) {
+    if (isFile) location.replace(fragment)
+    else history.replaceState(history.state, '', fragment)
+  }
   const currentIndex = () => SUITE.findIndex((c) => prefix + c.key === location.hash)
   const title = document.title
   function render() {
@@ -324,16 +335,16 @@ function reader() {
     run()
   }
   function close() {
-    if (history.state?.avlFromPage) history.back()
+    if (history.state?.avlFromPage || (isFile && opener)) history.back()
     else {
-      history.replaceState(null, '', '#challenges')
+      replaceFragment('#challenges')
       render()
       one('#challenges').scrollIntoView({ behavior: 'instant' })
     }
   }
   function step(dir) {
     const i = wrap(active + dir, SUITE.length)
-    history.replaceState(history.state, '', prefix + SUITE[i].key)
+    replaceFragment(prefix + SUITE[i].key)
     render()
   }
   document.addEventListener('click', (e) => {
@@ -342,7 +353,8 @@ function reader() {
       return
     e.preventDefault()
     opener = link
-    history.pushState({ avlFromPage: true }, '', link.hash)
+    if (isFile) location.hash = link.hash
+    else history.pushState({ avlFromPage: true }, '', link.hash)
     render()
   })
   dialog.oncancel = (e) => {

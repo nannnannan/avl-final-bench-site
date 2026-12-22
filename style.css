@@ -784,6 +784,8 @@ h1 span {
   transform: translate(2px, -2px);
 }
 .card-art {
+  isolation: isolate;
+  mix-blend-mode: screen;
   width: 100%;
   height: clamp(207px, 16.05vw, 260px);
   padding: 55px 7% 0;
@@ -1701,10 +1703,16 @@ dialog::backdrop {
     height: 36px;
     width: 36px;
   }
+  .dots i:last-child {
+    display: none;
+  }
   #motion {
     position: absolute;
-    right: -4px;
+    right: 0;
     bottom: calc(100% + 13px);
+    background: #101114c7;
+    border-color: #ffffff2b;
+    color: var(--paper);
   }
   #feature-link {
     gap: 5px;
